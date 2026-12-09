@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — Vortexia Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" href="assets/logo.png" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+  <div class="admin-body">
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="side-label">VORTEXIA / ADMIN</div>
+      <button data-tab="dashboard" class="active">📊 <span data-i18n="dashboard">Overview</span></button>
+      <button data-tab="products">📦 <span data-i18n="products">Products</span></button>
+      <button data-tab="stock">🔑 <span data-i18n="stock">Stock keys</span></button>
+      <button data-tab="orders">🧾 <span data-i18n="ordersAdmin">Orders</span></button>
+      <button data-tab="coupons">🎟️ <span data-i18n="coupons">Coupons</span></button>
+      <button data-tab="banners">🖼️ <span data-i18n="banners">Home banners</span></button>
+      <button data-tab="reviews">⭐ <span data-i18n="reviews">Reviews</span></button>
+      <button data-tab="wallet">💳 <span data-i18n="wallet">Wallet</span></button>
+      <button data-tab="settings">⚙️ <span data-i18n="settings">Settings</span></button>
+    </aside>
+    <main class="admin-main">
+      <div class="admin-top"><h1 data-i18n="adminTitle">Admin panel</h1><span class="small muted" id="admin-email"></span></div>
+      <div id="admin-content"><p class="muted" data-i18n="loading">Loading…</p></div>
+    </main>
+  </div>
+  <div id="toast-host" class="toast-host"></div>
+  <script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vortexia Store — ডিজিটাল পণ্যের মার্কেটপ্লেস</title>
+  <meta name="description" content="Vortexia Store — Discord Nitro, gaming accounts, gift cards and software with verified stock and instant delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" href="assets/logo.png" />
+</head>
+<body>
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <span class="hero-badge">⚡ <span data-i18n="heroBadge">Instant digital delivery</span></span>
+          <h1 data-i18n="heroTitle">Digital goods, delivered fast &amp; securely</h1>
+          <p data-i18n="heroSub">Discord Nitro, gaming accounts, gift cards and software.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#products" data-i18n="heroCta">Browse products</a>
+            <a class="btn btn-outline" style="border-color:rgba(255,255,255,.3);color:#fff;background:transparent" href="#how" data-i18n="heroCta2">How it works</a>
+          </div>
+          <div class="trust-grid">
+            <div class="trust-item"><div class="trust-icon">✓</div><div><strong data-i18n="trust1">Verified stock</strong><br><span data-i18n="trust1d">Every key checked</span></div></div>
+            <div class="trust-item"><div class="trust-icon">⚡</div><div><strong data-i18n="trust2">Fast delivery</strong><br><span data-i18n="trust2d">Instant to your account</span></div></div>
+            <div class="trust-item"><div class="trust-icon">💳</div><div><strong data-i18n="trust3">Local payments</strong><br><span data-i18n="trust3d">bKash, Nagad, Rocket, LTC</span></div></div>
+          </div>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+          <div class="hc-top"><span>Vortexia / Live orders</span><span>✓ Verified</span></div>
+          <div class="hc-line w70"></div><div class="hc-line"></div><div class="hc-line w45"></div>
+          <div class="hc-product"><div class="mini">✨</div><div style="flex:1"><strong>Discord Nitro Boost</strong><br><span class="small">Delivered · just now</span></div><strong>৳449</strong></div>
+          <div class="hc-product"><div class="mini">🎁</div><div style="flex:1"><strong>Steam Gift Card $10</strong><br><span class="small">Delivered · 2 min ago</span></div><strong>৳1,090</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container" id="banner-area" style="padding-top:24px"></div>
+
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head"><div><div class="eyebrow">CATALOG</div><h2 data-i18n="categories">Shop by category</h2><p data-i18n="categoriesSub">Find exactly what you need</p></div></div>
+        <div class="grid grid-4" id="category-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="products" style="padding-top:0">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">FEATURED</div><h2 data-i18n="featured">Featured products</h2><p data-i18n="featuredSub">Hand-picked best sellers</p></div>
+          <a class="btn btn-outline btn-sm" href="#all-products" data-i18n="viewAll">View all</a>
+        </div>
+        <div class="grid grid-4" id="featured-grid"><div class="muted" data-i18n="loading">Loading…</div></div>
+      </div>
+    </section>
+
+    <section class="section-sm" style="padding-top:0" id="all-products">
+      <div class="container">
+        <div class="section-head"><div><h2 data-i18n="shopTitle">All products</h2><p data-i18n="shopSub">Browse our full catalog</p></div></div>
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="input" id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Search products…" />
+          </div>
+          <select class="input" id="category-filter" style="width:auto"><option value="" data-i18n="all">All</option></select>
+          <select class="input" id="sort" style="width:auto">
+            <option value="new" data-i18n="sortNew">Newest</option>
+            <option value="low" data-i18n="sortLow">Price: low to high</option>
+            <option value="high" data-i18n="sortHigh">Price: high to low</option>
+          </select>
+          <span class="result-count" id="result-count"></span>
+        </div>
+        <div class="grid grid-4" id="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head text-center" style="display:block"><div class="eyebrow">SIMPLE PROCESS</div><h2 data-i18n="howTitle">How it works</h2></div>
+        <div class="grid grid-3 steps">
+          <div class="card step"><div class="step-num">1</div><h3 data-i18n="how1">Choose your product</h3><p data-i18n="how1d">Browse and add to cart.</p></div>
+          <div class="card step"><div class="step-num">2</div><h3 data-i18n="how2">Pay &amp; submit TXID</h3><p data-i18n="how2d">Pay and submit transaction ID.</p></div>
+          <div class="card step"><div class="step-num">3</div><h3 data-i18n="how3">Receive your keys</h3><p data-i18n="how3d">We verify and deliver keys.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta-band">
+          <div><h2 data-i18n="ctaTitle">Ready to get started?</h2><p data-i18n="ctaSub">Create a free account today.</p></div>
+          <a class="btn btn-light" href="login.html" data-i18n="signUp">Create account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+  <div id="toast-host" class="toast-host"></div>
+  <script type="module" src="assets/js/store.js"></script>
+</body>
+</html>
