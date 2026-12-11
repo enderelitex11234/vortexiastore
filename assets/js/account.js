@@ -11,8 +11,8 @@ let wallet = { balance: 0 };
 let walletTx = [];
 let activeTab = 'orders';
 
-const statusClass = (s) => ({ pending: 'pending', paid: 'paid', rejected: 'rejected' }[s] || 'pending');
-const statusLabel = (s) => t({ pending: 'statusPending', paid: 'statusPaid', rejected: 'statusRejected' }[s] || 'statusPending');
+const statusClass = (s) => ({ pending: 'pending', paid: 'paid', rejected: 'rejected', refunded: 'rejected' }[s] || 'pending');
+const statusLabel = (s) => s === 'refunded' ? 'Refunded' : t({ pending: 'statusPending', paid: 'statusPaid', rejected: 'statusRejected' }[s] || 'statusPending');
 
 function renderOrders() {
   const panel = document.getElementById('account-panel');

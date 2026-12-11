@@ -27,6 +27,14 @@ async function loadSdk() {
   }
   return null;
 }
+async function loadCategories() {
+  try {
+    const { data, error } = await sb.from('categories').select('*').order('sort');
+    if (!error && data && data.length) {
+      CATEGORIES.splice(0, CATEGORIES.length, ...data.map((r) => ({ id: r.id, en: r.name_en, bn: r.name_bn, icon: r.icon })));
+    }
+  } catch (e) { /* keep defaults */ }
+}
 if (isConfigured()) {
   const mod = await loadSdk();
   if (mod && mod.createClient) {
@@ -34,6 +42,7 @@ if (isConfigured()) {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
     });
   }
+  if (sb) await loadCategories();
 }
 
 // Email confirmation links use ?token_hash=...&type=email_confirmation (PKCE).
@@ -129,8 +138,11 @@ const SAMPLE_PRODUCTS = [
 
 export async function getProducts() {
   if (!sb) return SAMPLE_PRODUCTS.map((p) => ({ ...p }));
-  const { data: products, error } = await sb.from('products')
-    .select('*').eq('is_active', true).order('created_at', { ascending: false });
+  let { data: products, error } = await sb.from('products')
+    .select('*').eq('is_active', true).eq('approval_status', 'approved').order('created_at', { ascending: false });
+  if (error) { // seller migration not applied yet: fall back to the old query
+    ({ data: products, error } = await sb.from('products').select('*').eq('is_active', true).order('created_at', { ascending: false }));
+  }
   if (error) { console.error(error); return []; }
   const { data: stock } = await sb.from('product_stock').select('*');
   const stockMap = Object.fromEntries((stock || []).map((s) => [s.product_id, s.available]));
@@ -139,7 +151,8 @@ export async function getProducts() {
 
 export async function getProduct(id) {
   if (!sb) return SAMPLE_PRODUCTS.find((p) => p.id === id) || null;
-  const { data, error } = await sb.from('products').select('*').eq('id', id).maybeSingle();
+  let { data, error } = await sb.from('products').select('*').eq('id', id).eq('approval_status', 'approved').maybeSingle();
+  if (error) ({ data, error } = await sb.from('products').select('*').eq('id', id).maybeSingle());
   if (error || !data) return null;
   // Customers cannot read stock_keys (admin-only). Use the public counter view instead.
   const { data: st } = await sb.from('product_stock').select('available').eq('product_id', id).maybeSingle();
@@ -248,6 +261,13 @@ export async function renderShell(active = '') {
   const user = await currentUser();
   const profile = user && sb ? (await sb.from('profiles').select('role').eq('id', user.id).maybeSingle()).data : null;
 
+  let seller = null; let reseller = null; let unread = 0;
+  if (user && sb) { try { seller = (await sb.from('seller_profiles').select('status').eq('user_id', user.id).maybeSingle()).data; } catch (e) { /* seller tables not installed yet */ } }
+  if (user && sb) {
+    try { reseller = (await sb.from('reseller_profiles').select('status').eq('user_id', user.id).maybeSingle()).data; } catch (e) { /* not installed */ }
+    try { unread = (await sb.from('notifications').select('id', { count: 'exact', head: true }).eq('read', false)).count || 0; } catch (e) { /* not installed */ }
+  }
+
   // Discord invite link comes from Admin > Settings (only discord.gg / discord.com links are accepted)
   let discord = '';
   try {
@@ -271,6 +291,10 @@ export async function renderShell(active = '') {
           <a href="account.html" class="${active === 'account' ? 'active' : ''}" data-i18n="account">My Account</a>
           ${profile?.role === 'admin' ? `<a href="admin.html" class="${active === 'admin' ? 'active' : ''}" data-i18n="admin">Admin</a>` : ''}
           ${discord ? `<a href="${esc(discord)}" target="_blank" rel="noopener">💬 Discord</a>` : ''}
+          ${profile?.role === 'admin' ? `<a href="marketplace.html">Marketplace</a>` : ''}
+          ${user ? `<a href="seller.html">${seller && seller.status === 'approved' ? 'Seller dashboard' : 'Sell with us'}</a>` : ''}
+          ${user ? `<a href="reseller.html">${reseller && reseller.status === 'approved' ? 'Reseller dashboard' : 'Become a reseller'}</a>` : ''}
+          ${user ? `<a href="notifications.html">🔔${unread ? ` <strong>${unread}</strong>` : ''}</a>` : ''}
         </nav>
         <div class="header-actions">
           <button class="lang-btn" id="lang-toggle" title="Language">${esc(t('lang'))}</button>
@@ -304,6 +328,7 @@ export async function renderShell(active = '') {
           </div>
           <div><h3 data-i18n="contact">Contact</h3>
             <a href="mailto:vortexiastore15@gmail.com">vortexiastore15@gmail.com</a>
+            ${user ? `<a href="support.html">🎫 Support tickets</a>` : ''}
             ${discord ? `<a href="${esc(discord)}" target="_blank" rel="noopener">💬 Discord</a>` : ''}
             <p class="small mt-2" data-i18n="disclaimer">Digital products only.</p>
           </div>
@@ -318,6 +343,20 @@ export async function renderShell(active = '') {
   setLang(getLang());
   updateCartBadge();
 
+  // dark / light mode
+  const applyTheme = (m) => { document.documentElement.dataset.theme = m; };
+  applyTheme(localStorage.getItem('vx-theme') || 'light');
+  const langBtn = document.getElementById('lang-toggle');
+  if (langBtn && !document.getElementById('theme-toggle')) {
+    const tb = document.createElement('button');
+    tb.className = 'lang-btn'; tb.id = 'theme-toggle'; tb.title = 'Dark / light mode';
+    tb.textContent = document.documentElement.dataset.theme === 'dark' ? '☀️' : '🌙';
+    tb.addEventListener('click', () => {
+      const m = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('vx-theme', m); applyTheme(m); tb.textContent = m === 'dark' ? '☀️' : '🌙';
+    });
+    langBtn.after(tb);
+  }
   document.getElementById('lang-toggle')?.addEventListener('click', () => {
     setLang(getLang() === 'bn' ? 'en' : 'bn');
     const btn = document.getElementById('lang-toggle');

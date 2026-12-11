@@ -12,7 +12,7 @@ let orders = [];
 let settings = {};
 let stockProductId = null;
 
-const statusPill = (s) => `<span class="pill ${({ pending: 'pending', paid: 'paid', rejected: 'rejected' }[s] || 'pending')}">${esc(t({ pending: 'statusPending', paid: 'statusPaid', rejected: 'statusRejected' }[s] || 'statusPending'))}</span>`;
+const statusPill = (s) => s === 'refunded' ? '<span class="pill rejected">Refunded</span>' : `<span class="pill ${({ pending: 'pending', paid: 'paid', rejected: 'rejected' }[s] || 'pending')}">${esc(t({ pending: 'statusPending', paid: 'statusPaid', rejected: 'statusRejected' }[s] || 'statusPending'))}</span>`;
 
 function availableCount(productId) {
   return stock.filter((s) => s.product_id === productId && s.status === 'available').length;

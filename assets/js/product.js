@@ -23,6 +23,7 @@ function renderDetail() {
       <div class="detail-info">
         <span class="product-cat">${esc(localized(cat))}</span>
         <h1>${esc(name)}</h1>
+        <p class="muted small">Sold by <strong>${esc(product.seller_name || 'VORTEXIA')}</strong></p>
         <div class="detail-price">${money(product.price)} <small>/ ${esc(t('quantity'))}</small></div>
         <p class="muted">${esc(desc)}</p>
         <div class="row" style="margin-top:12px">

@@ -453,3 +453,43 @@ code, .value, .order-id { overflow-wrap: anywhere; word-break: break-word; }
 }
 
 .brand-logo{width:36px;height:36px;border-radius:10px;flex:none;display:block}
+
+/* ---- dark mode (toggle in the header) ---- */
+[data-theme="dark"]{--bg:#0b1020;--surface:#121a33;--ink:#e6eaf5;--muted:#94a3b8;--line:#243056;--navy:#05070f;--shadow:0 10px 30px rgba(0,0,0,.35);--shadow-lg:0 22px 60px rgba(0,0,0,.5);color-scheme:dark}
+[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+[data-theme="dark"] .input,[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:#0e1630;color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .notice{background:#1b2547;color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] table th{background:#0e1630;color:var(--ink)}
+[data-theme="dark"] code{background:#0e1630;color:var(--ink)}
+[data-theme="dark"] .card,[data-theme="dark"] .panel,[data-theme="dark"] .side-nav{background:var(--surface);color:var(--ink);border-color:var(--line)}
+[data-theme="dark"] .site-header,[data-theme="dark"] header{background:rgba(11,16,32,.92)!important;color:var(--ink)}
+[data-theme="dark"] .main-nav a{color:var(--ink)}
+
+/* ---- reseller panel (slide-in menu, top bar, cards) ---- */
+.rs-wrap{display:block}
+.rs-drawer{position:fixed;top:0;left:0;bottom:0;width:260px;max-width:84vw;z-index:90;padding:16px;overflow:auto;transform:translateX(-105%);transition:transform .2s;border-radius:0 16px 16px 0}
+.rs-drawer.open{transform:none;box-shadow:var(--shadow-lg)}
+.rs-shade{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:80;display:none}.rs-shade.open{display:block}
+.rs-brand{display:flex;flex-direction:column;padding:4px 6px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}.rs-brand small{color:var(--brand);letter-spacing:.08em;font-size:10px}
+.rs-drawer>button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 10px;border:0;background:none;border-radius:10px;font:inherit;color:var(--ink);cursor:pointer}
+.rs-drawer>button.active{background:rgba(79,70,229,.12);color:var(--brand);font-weight:600}.rs-drawer>button:hover{background:rgba(79,70,229,.08)}
+.rs-user{display:flex;gap:10px;align-items:center;margin-top:16px;padding:10px;border:1px solid var(--line);border-radius:12px}
+.rs-avatar{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(79,70,229,.15);color:var(--brand);font-size:12px;font-weight:700;flex:none}
+.rs-top{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-bottom:14px}
+.rs-burger{border:0;background:none;font-size:22px;cursor:pointer;color:var(--ink)}
+.rs-head h1{margin:0;font-size:28px}.rs-head{margin-bottom:14px}
+.rs-stats{grid-template-columns:repeat(2,1fr)}.rs-stat .value{font-size:22px}
+.rs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.rs-card{padding:14px;display:flex;flex-direction:column;gap:8px}.rs-card h4{margin:0;font-size:15px}
+.rs-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:0}
+.rs-line{display:flex;justify-content:space-between;font-size:14px}.rs-card .btn{margin-top:auto;width:100%;justify-content:center}
+.rs-feed{display:grid;grid-template-columns:1fr;gap:8px}
+.rs-feed-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.rs-feed-n{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.rs-bar{height:10px;border-radius:99px;background:rgba(79,70,229,.12);margin-top:10px;overflow:hidden}.rs-bar div{height:100%;background:var(--brand);border-radius:99px}
+@media(min-width:900px){
+  .rs-wrap{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
+  .rs-drawer{position:sticky;top:76px;transform:none;width:auto;max-width:none;border-radius:16px;z-index:1;box-shadow:none}
+  .rs-burger,.rs-shade{display:none!important}
+  .rs-stats{grid-template-columns:repeat(3,1fr)}.rs-grid{grid-template-columns:repeat(3,1fr)}.rs-feed{grid-template-columns:repeat(2,1fr)}
+}
