@@ -186,15 +186,25 @@ function vBuy() {
 }
 
 /* ---------------- orders / dropshipping / wallet ---------------- */
+const keyCell = (o) => {
+  if (o.mode === 'customer' && o.status === 'processing') return '<span class="muted small">Waiting for the supplier. The keys appear here when the order is delivered.</span>';
+  const msg = `Your ${o.product_name}:\n${o.key_texts.join('\n')}${o.supplier_note ? '\n' + o.supplier_note : ''}`;
+  return `${o.key_texts.map((k) => `<code>${esc(k)}</code>`).join('<br>')}${o.supplier_note ? `<div class="muted small">${esc(o.supplier_note)}</div>` : ''}${o.key_texts.length ? `<div style="margin-top:6px"><button class="btn btn-sm btn-outline" data-copy="${encodeURIComponent(msg)}">Copy for customer</button></div>` : ''}`;
+};
+function bindCopy() {
+  document.querySelectorAll('[data-copy]').forEach((b) => b.onclick = async () => {
+    try { await navigator.clipboard.writeText(decodeURIComponent(b.dataset.copy)); toast('Copied. Paste it to your customer.', 'success'); } catch (e) { toast('Copy failed', 'error'); }
+  });
+}
 function ordersTable(list, empty) {
   return table(['Date', 'Product', 'Qty', 'Wholesale total', 'Type', 'Customer', 'Est. profit', 'Status', 'Keys / note'], list.map((o) => `<tr><td>${formatDate(o.created_at, true)}</td><td>${esc(o.product_name)}</td><td>${o.quantity}</td><td>${money(o.total)}</td><td>${o.mode === 'self' ? 'Self' : 'Customer'}</td><td>${esc(o.customer_email || '')}</td><td>${o.mode === 'customer' && o.status !== 'cancelled' ? money(profit(o)) : '—'}</td><td>${pill(o.status)}</td>
-    <td style="white-space:normal;max-width:240px">${o.key_texts.length ? o.key_texts.map((k) => `<code>${esc(k)}</code>`).join('<br>') : esc(o.supplier_note || '')}</td></tr>`), empty);
+    <td style="white-space:normal;max-width:260px">${keyCell(o)}</td></tr>`), empty);
 }
-function vOrders() { panel(`${head('Orders', 'Everything you bought.')}<div class="card panel">${ordersTable(orders, 'No orders yet.')}</div>`); }
+function vOrders() { panel(`${head('Orders', 'Everything you bought.')}<div class="card panel">${ordersTable(orders, 'No orders yet.')}</div>`); bindCopy(); }
 function vDropship() {
   const d = orders.filter((o) => o.mode === 'customer');
-  panel(`${head('Dropshipping', 'We deliver straight to your customer.')}<div class="card panel"><div class="notice">Enter your customer's email in <strong>Product Catalog</strong> and place the order. The supplier delivers to the customer and you get a notification when it is done. Your wholesale price is deducted from your wallet.</div>
-    ${ordersTable(d, 'No dropshipping orders yet.')}</div>`);
+  panel(`${head('Dropshipping', 'We deliver straight to your customer.')}<div class="card panel"><div class="notice"><strong>How delivery works (manual):</strong> enter your customer's email in <strong>Product Catalog</strong> and place the order. Your wholesale price is taken from your wallet and the order is <em>Processing</em>. When the supplier marks it <em>Delivered</em>, the keys appear in the last column here. Press <strong>Copy for customer</strong> and send them to your customer yourself (WhatsApp, Discord, email…). The site does not send emails.</div>
+    ${ordersTable(d, 'No dropshipping orders yet.')}</div>`); bindCopy();
 }
 function vWallet() {
   panel(`${head('Balance & Deposits', 'Top up your wallet and see every transaction.')}<div class="card panel"><div class="notice">Balance: <strong>${money(wallet.balance)}</strong>${wallet.frozen ? ' · <strong>frozen</strong>' : ''}</div>

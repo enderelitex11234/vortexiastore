@@ -216,11 +216,11 @@ function vOrders() {
   panel(`<h2>Orders for my products</h2>${table(['Date', 'Order', 'Product', 'Qty', 'Amount', 'Customer', 'Status'], items.map((i) => `<tr><td>${formatDate(i.created_at, true)}</td><td>#${esc(i.order_id.slice(0, 8).toUpperCase())}</td><td>${esc(i.product_name)}</td><td>${i.quantity}</td><td>${money(i.price * i.quantity)}</td><td>${esc(i.customer)}</td><td>${pill(i.order_status)}</td></tr>`), 'No orders yet.')}
     <p class="muted small">Keys are delivered to the customer automatically after the payment is approved. Customer emails are partly hidden for privacy.</p>
     <h3 style="margin-top:22px">Reseller orders to deliver</h3>
-    ${table(['Date', 'Product', 'Qty', 'Deliver to', 'Details', 'Keys', 'Status', ''], supplierOrders.map((o) => `<tr><td>${formatDate(o.created_at, true)}</td><td>${esc(o.product_name)}</td><td>${o.quantity}</td><td>${esc(o.customer_email)}</td><td style="white-space:normal;max-width:200px">${esc(o.delivery_info)}</td>
+    ${table(['Date', 'Product', 'Qty', 'Customer (for your records)', 'Details', 'Keys', 'Status', ''], supplierOrders.map((o) => `<tr><td>${formatDate(o.created_at, true)}</td><td>${esc(o.product_name)}</td><td>${o.quantity}</td><td>${esc(o.customer_email)}</td><td style="white-space:normal;max-width:200px">${esc(o.delivery_info)}</td>
       <td style="white-space:normal">${o.key_texts.map((k) => `<code>${esc(k)}</code>`).join('<br>')}</td><td>${pill(o.status)}</td>
       <td>${o.status === 'processing' ? `<button class="btn btn-sm btn-success" data-rdeliver="${o.id}">Mark delivered</button>` : esc(o.supplier_note || '')}</td></tr>`), 'No reseller orders for your products.')}`);
   document.querySelectorAll('[data-rdeliver]').forEach((b) => b.onclick = async () => {
-    const note = await promptDialog('Delivery note for the reseller (optional). Send the keys to the customer first.', { okLabel: 'Mark delivered' });
+    const note = await promptDialog('Delivery note for the reseller (optional). Marking delivered releases the keys to the reseller, who passes them to their customer.', { okLabel: 'Mark delivered' });
     if (note === null) return;
     const { error } = await sb.rpc('mark_reseller_delivered', { p_id: b.dataset.rdeliver, p_note: note });
     if (error) return fail(error);
